@@ -195,7 +195,7 @@ def load(inf, lazy=False):
                     im = (im-im.min())*(smax-smin)/(im.max()-im.min())+smin
                 im.attrs = unpack_attrs(meta)
                 return im
-        except KeyError or TypeError:
+        except (KeyError, TypeError):
             raise NoMetadata
     else:
         raise NoMetadata
